@@ -8,4 +8,4 @@ See API_ for a description of the interface.
 
 .. _API: API
 
-
+.. vim: set ft=rst :

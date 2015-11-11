@@ -1,2 +1,16 @@
 This is the API description for LISA.
 
+Create a window (a figure)
+**************************
+
+First step is too create a figure, window:
+
+.. code-block:: python
+
+    >>> window = Figure() # create the figure, given an automatic name
+
+    >>> # you can also give a name to the figure
+    >>> window = Figure("Temperature plot")
+
+
+.. vim: set ft=rst :
