@@ -6,4 +6,6 @@ Documentation
 
 See documentation_ for a description of the interface.
 
+.. _documentation: documentation
+
 
