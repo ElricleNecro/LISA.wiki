@@ -32,10 +32,34 @@ First step is too create a figure, window:
 
 .. code-block:: python
 
-    >>> window = Figure() # create the figure, given an automatic name
+    >>> # create the figure, given an automatic name
+    >>> window = Figure()
 
     >>> # you can also give a name to the figure
     >>> window = Figure("Temperature plot")
+
+
+Create an axes
+==============
+
+Axes are containers for scene graph to render. To create and add an axes to
+an existing figure:
+
+.. code-block:: python
+
+    # create a single axes
+    >>> axes = window.add_axes(1, 1, 1)
+
+    # create two axes on the top of each other
+    >>> axes_top = (1, 2, 1)
+    >>> axes_bottom = (1, 2, 2)
+
+Each axes contains a base scene to add objects and scenes in:
+
+.. code-block:: python
+
+    >>> # a scene attribute in each axes
+    >>> axes.scene
 
 
 Create a scene
@@ -58,6 +82,36 @@ To add a scene or an object, to an existing scene, you can do:
     >>> # add an object
     >>> scene.add(obj)
 
+Each scene, at the rendering time, gives its model matrix to its children in
+order to apply the transformation associated to the scene.
+
+A scene should have several properties for influencing the rendering of
+children scenes and objects, such as scale factor, rotation, etc.
+
+.. code-block:: python
+
+    >>> # change scale factor to two times bigger
+    >>> scene.scale *= 2.
+
+    >>> # rotate all objects for 90°
+    >>> scene.rotation_x += 90
+
+Create an object
+================
+
+Simply create an object instance:
+
+.. code-block:: python
+
+    >>> # give it the points coordinates
+    >>> obj = Object(data)
+
+    >>> # optionally add edges and faces
+    >>> obj = Object(data, edges, faces)
+
+    >>> # or
+    >>> obj.edges = edges_points
+    >>> obj.faces = faces_points
 
 
 .. vim: set ft=rst :
