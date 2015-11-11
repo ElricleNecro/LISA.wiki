@@ -4,6 +4,6 @@ Welcome to the LISA wiki!
 Documentation
 ~~~~~~~~~~~~~
 
-See :ref:`documentation` for a description of the interface.
+See _`documentation` for a description of the interface.
 
 
