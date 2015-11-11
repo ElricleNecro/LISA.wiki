@@ -1,7 +1,32 @@
 This is the API description for LISA.
 
+Definitions
+===========
+
+figure, window:
+    it is a backend window, containing the canvas to draw on.
+
+canvas:
+    it is the object on which we draw. It can contain several axes. A camera
+    is associated to the canvas to render the axes, containing their own
+    framebuffer.
+
+axes:
+    container for scenes, and the associated camera for the rendering in the
+    corresponding framebuffer. A framebuffer is dedicated to the axes since
+    we can draw only into one canvas, unique to the window.
+
+scene:
+    container for objects to render and to manage their position. Can
+    contain also several scenes, sharing some properties with the parent.
+
+objects:
+    meshes to render, maybe associated to a physical object to analyse,
+    visualize.
+
+
 Create a window (a figure)
-**************************
+==========================
 
 First step is too create a figure, window:
 
@@ -11,6 +36,25 @@ First step is too create a figure, window:
 
     >>> # you can also give a name to the figure
     >>> window = Figure("Temperature plot")
+
+
+Create a scene
+==============
+
+A scene, by definition, contains the objects to render and manage their
+positions, their rendering, etc. There is a view (the matrix managing the
+view) by scene objects. The scene contains a graph scene structure of the
+objects to render.
+
+A root scene is created at the same time of the figure, window creation.
+
+To add a scene or an object, to an existing scene, you can do:
+
+.. code-block:: python
+
+    scene.add(other_scene)
+    scene.add(obj)
+
 
 
 .. vim: set ft=rst :
