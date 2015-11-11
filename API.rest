@@ -52,8 +52,11 @@ To add a scene or an object, to an existing scene, you can do:
 
 .. code-block:: python
 
-    scene.add(other_scene)
-    scene.add(obj)
+    >>> # add a scene
+    >>> scene.add(other_scene)
+
+    >>> # add an object
+    >>> scene.add(obj)
 
 
 
